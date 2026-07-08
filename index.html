@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Bu Akşam Konuşalım mı?</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+      background-size: 400% 400%;
+      animation: bgMove 8s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    @keyframes bgMove {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .card {
+      width: 90%;
+      max-width: 560px;
+      min-height: 455px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 35px;
+      padding: 40px 25px 85px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+      position: relative;
+      backdrop-filter: blur(10px);
+      border: 3px solid rgba(255, 255, 255, 0.7);
+      overflow: visible;
+    }
+
+    h1 {
+      color: #c9184a;
+      font-size: 32px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .subtitle {
+      color: #6a0572;
+      font-size: 18px;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .buttons {
+      height: 260px;
+      position: relative;
+      overflow: visible;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 16px 34px;
+      font-size: 21px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.28s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff006e, #ff4d6d, #ff85a1);
+      color: white;
+      position: absolute;
+      left: 55px;
+      top: 95px;
+      z-index: 10;
+      transform-origin: center center;
+      white-space: nowrap;
+    }
+
+    #yesBtn:hover {
+      box-shadow: 0 0 35px #ff006e;
+    }
+
+    #noBtn {
+      background: linear-gradient(135deg, #343a40, #6c757d);
+      color: white;
+      position: absolute;
+      left: 330px;
+      top: 95px;
+      z-index: 50;
+    }
+
+    #message {
+      display: none;
+      margin-top: 20px;
+      font-size: 42px;
+      color: #ff006e;
+      font-weight: 900;
+      animation: pop 0.7s ease infinite alternate;
+      position: relative;
+      z-index: 1000;
+    }
+
+    #secondMessage {
+      display: none;
+      margin-top: 12px;
+      font-size: 22px;
+      color: #7209b7;
+      font-weight: bold;
+      position: relative;
+      z-index: 1000;
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(1) rotate(-2deg);
+      }
+
+      to {
+        transform: scale(1.15) rotate(2deg);
+      }
+    }
+
+    .note {
+      position: absolute;
+      bottom: 18px;
+      left: 20px;
+      right: 20px;
+      font-size: 14px;
+      color: #9d4edd;
+      opacity: 0.95;
+      z-index: 100;
+      font-weight: bold;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 9px 12px;
+      border-radius: 16px;
+    }
+
+    .note.final-note {
+      position: fixed;
+      bottom: 24px;
+      left: 18px;
+      right: 18px;
+      color: #c9184a;
+      font-size: 17px;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 13px 16px;
+      border-radius: 22px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      z-index: 3000;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: fixed;
+      color: #ff006e;
+      font-size: 24px;
+      animation: floatHeart 4s linear forwards;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @keyframes floatHeart {
+      from {
+        transform: translateY(100vh) scale(1);
+        opacity: 1;
+      }
+
+      to {
+        transform: translateY(-10vh) scale(1.8);
+        opacity: 0;
+      }
+    }
+
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 12px;
+      height: 12px;
+      animation: fall 3s linear forwards;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .firework {
+      position: fixed;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      animation: explode 1s ease-out forwards;
+      z-index: 9998;
+      pointer-events: none;
+    }
+
+    @keyframes explode {
+      from {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      to {
+        transform: scale(24);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        min-height: 470px;
+        padding: 35px 18px 90px;
+      }
+
+      h1 {
+        font-size: 25px;
+      }
+
+      .subtitle {
+        font-size: 16px;
+      }
+
+      .buttons {
+        height: 275px;
+      }
+
+      button {
+        font-size: 17px;
+        padding: 14px 24px;
+      }
+
+      #yesBtn {
+        left: 25px;
+        top: 100px;
+      }
+
+      #noBtn {
+        left: 210px;
+        top: 100px;
+      }
+
+      #message {
+        font-size: 35px;
+      }
+
+      #secondMessage {
+        font-size: 18px;
+      }
+
+      .note.final-note {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Bu akşam konuşalım mı? 📞</h1>
+    <p class="subtitle">Cevabını çok dikkatli seç..😁</p>
+
+    <div class="buttons">
+      <button id="yesBtn">Evet 💖</button>
+      <button id="noBtn">Hayır 😒</button>
+    </div>
+
+    <div id="message">SÜPERRR 🎉</div>
+    <div id="secondMessage">Ben de zaten başka bir cevap beklemiyordum 😌💅</div>
+
+    <div id="note" class="note">PS: Hayır butonu biraz kaçıngan..😏</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+    const secondMessage = document.getElementById("secondMessage");
+    const note = document.getElementById("note");
+    const buttonsArea = document.querySelector(".buttons");
+    const title = document.querySelector("h1");
+    const subtitle = document.querySelector(".subtitle");
+
+    let noEscapeCount = 0;
+    const maxEscapes = 5;
+    let heartIntervalStarted = false;
+    let isMoving = false;
+
+    function randomColor() {
+      const colors = [
+        "#ff006e",
+        "#fb5607",
+        "#ffbe0b",
+        "#8338ec",
+        "#3a86ff",
+        "#06d6a0",
+        "#ff4d6d",
+        "#f72585"
+      ];
+
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    function getSafeSpots() {
+      const padding = 14;
+      const areaWidth = buttonsArea.clientWidth;
+      const areaHeight = buttonsArea.clientHeight;
+
+      const noWidth = noBtn.offsetWidth;
+      const noHeight = noBtn.offsetHeight;
+
+      return [
+        {
+          x: areaWidth - noWidth - padding,
+          y: padding
+        },
+        {
+          x: areaWidth - noWidth - padding,
+          y: areaHeight - noHeight - padding
+        },
+        {
+          x: padding,
+          y: areaHeight - noHeight - padding
+        },
+        {
+          x: areaWidth - noWidth - padding,
+          y: Math.floor(areaHeight / 2) - Math.floor(noHeight / 2)
+        }
+      ];
+    }
+
+    function moveNoButton() {
+      if (isMoving) return;
+
+      isMoving = true;
+      noEscapeCount++;
+
+      const scaleSteps = [1.35, 1.7, 2.05, 2.35];
+
+      if (noEscapeCount < maxEscapes) {
+        const newScale = scaleSteps[noEscapeCount - 1];
+
+        yesBtn.style.transform = `scale(${newScale})`;
+        yesBtn.style.boxShadow = "0 0 80px #ff006e";
+
+        const safeSpots = getSafeSpots();
+        const selectedSpot = safeSpots[(noEscapeCount - 1) % safeSpots.length];
+
+        noBtn.style.position = "absolute";
+        noBtn.style.left = selectedSpot.x + "px";
+        noBtn.style.top = selectedSpot.y + "px";
+        noBtn.style.right = "auto";
+        noBtn.style.display = "inline-block";
+        noBtn.style.zIndex = "50";
+      }
+
+      if (noEscapeCount >= maxEscapes) {
+        noBtn.style.display = "none";
+
+        note.innerText = "PS: Kaderin cilvesi işte, görüyorsun... O bile evet demeni istemiş 🤷🏻‍♀️🤭";
+        note.classList.add("final-note");
+
+        yesBtn.style.position = "fixed";
+        yesBtn.style.left = "50%";
+        yesBtn.style.top = "43%";
+        yesBtn.style.transform = "translate(-50%, -50%)";
+        yesBtn.style.width = "78vw";
+        yesBtn.style.height = "44vh";
+        yesBtn.style.fontSize = "clamp(34px, 8vw, 82px)";
+        yesBtn.style.borderRadius = "45px";
+        yesBtn.style.zIndex = "1500";
+        yesBtn.style.boxShadow = "0 0 120px #ff006e";
+        yesBtn.style.whiteSpace = "normal";
+      }
+
+      setTimeout(() => {
+        isMoving = false;
+      }, 260);
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+
+    noBtn.addEventListener("click", function(event) {
+      event.preventDefault();
+      moveNoButton();
+    });
+
+    noBtn.addEventListener("touchstart", function(event) {
+      event.preventDefault();
+      moveNoButton();
+    });
+
+    yesBtn.addEventListener("click", function() {
+        yesBtn.style.display = "none";
+        noBtn.style.display = "none";
+        note.style.display = "none";
+
+        title.innerText = "Akşam aramanı bekliyor olacağım o halde 💗";
+        subtitle.style.display = "none";
+
+        message.style.display = "block";
+        secondMessage.style.display = "block";
+
+        createConfetti();
+        createFireworks();
+
+    if (!heartIntervalStarted) {
+            heartIntervalStarted = true;
+            setInterval(createFloatingHeart, 220);
+        }
+    });
+
+    function createConfetti() {
+      for (let i = 0; i < 230; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor = randomColor();
+        confetti.style.animationDuration = Math.random() * 2 + 2 + "s";
+        confetti.style.borderRadius = Math.random() > 0.5 ? "50%" : "0";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+          confetti.remove();
+        }, 4000);
+      }
+    }
+
+    function createFireworks() {
+      for (let i = 0; i < 36; i++) {
+        setTimeout(() => {
+          const firework = document.createElement("div");
+          firework.classList.add("firework");
+
+          const color = randomColor();
+
+          firework.style.left = Math.random() * 100 + "vw";
+          firework.style.top = Math.random() * 85 + "vh";
+          firework.style.backgroundColor = color;
+          firework.style.boxShadow = `0 0 25px ${color}`;
+
+          document.body.appendChild(firework);
+
+          setTimeout(() => {
+            firework.remove();
+          }, 1000);
+        }, i * 140);
+      }
+    }
+
+    function createFloatingHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+
+      const hearts = ["💖", "💕", "💘", "💗", "💞", "✨"];
+      heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 18 + 20 + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
